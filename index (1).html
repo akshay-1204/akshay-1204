@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Akshay Chowdary — Python Backend Developer, Generative AI and RAG Engineer." />
+  <title>Akshay Chowdary | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0d1117; --surface: #161b22; --surface2: #1f2937;
+      --text: #e6edf3; --muted: #9da7b3; --border: #30363d;
+      --accent: #58a6ff; --green: #3fb950; --shadow: 0 12px 35px #0004;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fa; --surface: #fff; --surface2: #f1f4f8;
+      --text: #24292f; --muted: #57606a; --border: #d0d7de;
+      --accent: #0969da; --green: #1a7f37; --shadow: 0 10px 28px #1f232808;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 15px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: min(1100px, calc(100% - 36px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--surface) 92%, transparent);
+      border-bottom: 1px solid var(--border); backdrop-filter: blur(12px);
+    }
+    nav { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { font-weight: 800; color: var(--text); letter-spacing: -.4px; }
+    .navlinks { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .navlinks a { color: var(--muted); font-size: 14px; font-weight: 600; }
+    button, .button {
+      border: 1px solid var(--border); border-radius: 9px; padding: 9px 14px;
+      color: var(--text); background: var(--surface); cursor: pointer; font: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .button.primary { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
+    .button:hover, button:hover { filter: brightness(1.08); text-decoration: none; }
+    .hero { padding: 76px 0 54px; display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: center; }
+    .eyebrow { color: var(--green); font-weight: 750; letter-spacing: 1.4px; text-transform: uppercase; font-size: 12px; }
+    h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.08; letter-spacing: -2px; margin: 12px 0; }
+    .headline { color: var(--accent); font-size: clamp(17px, 2.5vw, 22px); font-weight: 700; margin: 0 0 18px; }
+    .intro { color: var(--muted); max-width: 720px; font-size: 16px; }
+    .avatar {
+      width: 190px; height: 190px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface2); display: grid; place-items: center; font-size: 64px;
+      box-shadow: var(--shadow);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+    section { padding: 28px 0; }
+    .section-title { font-size: 25px; letter-spacing: -.7px; margin: 0 0 7px; }
+    .section-subtitle { color: var(--muted); margin: 0 0 22px; }
+    .panel, .project, .stat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+    .panel { padding: 22px; }
+    .skills { display: grid; gap: 16px; }
+    .skill-group h3 { margin: 0 0 10px; font-size: 15px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--border);
+      border-radius: 7px; background: var(--surface2); padding: 6px 10px;
+      color: var(--text); font-size: 12px; font-weight: 700;
+    }
+    .badge img { width: 16px; height: 16px; object-fit: contain; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .project { padding: 20px; display: flex; flex-direction: column; min-height: 260px; }
+    .project h3 { margin: 0 0 8px; font-size: 18px; }
+    .project p { color: var(--muted); margin: 0 0 15px; }
+    .project .badges { margin: 0 0 15px; }
+    .project .project-link { margin-top: auto; font-weight: 700; }
+    .experience { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .experience article { padding: 20px; border-left: 3px solid var(--green); background: var(--surface); border-radius: 0 12px 12px 0; }
+    .experience h3 { margin: 0 0 5px; }
+    .experience p { color: var(--muted); margin: 0; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .stat { padding: 18px; }
+    .stat strong { display: block; font-size: 22px; }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .github-box { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    footer { border-top: 1px solid var(--border); margin-top: 35px; padding: 25px 0 40px; color: var(--muted); text-align: center; }
+    .small { font-size: 13px; color: var(--muted); }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 48px; }
+      .avatar { grid-row: 1; width: 125px; height: 125px; font-size: 42px; }
+      .projects, .experience { grid-template-columns: 1fr; }
+      .navlinks { gap: 11px; }
+      .navlinks a { font-size: 12px; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#home">AKSHAY CHOWDARY</a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+        <a href="#experience">Experience</a><a href="#contact">Contact</a>
+        <button id="themeToggle" type="button" aria-label="Toggle theme">☀ / ☾</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero" id="home">
+    <div>
+      <div class="eyebrow">Python · Backend · Generative AI</div>
+      <h1>Hi, I'm Akshay Chowdary 👋</h1>
+      <p class="headline">Python Backend Developer | Generative AI &amp; RAG | Data Engineering</p>
+      <p class="intro">
+        I'm an Information Technology graduate interested in building practical software
+        applications using Python, FastAPI, PostgreSQL, Generative AI, and data engineering
+        concepts. I enjoy developing REST APIs, working with relational databases, and
+        creating AI-powered applications with retrieval-augmented generation workflows.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="https://akshay-1204.github.io/akshay-1204/" target="_blank" rel="noopener">🌐 Portfolio</a>
+        <a class="button" href="https://github.com/akshay-1204" target="_blank" rel="noopener">🐙 GitHub</a>
+        <a class="button" href="https://www.linkedin.com/in/akshay-chowdary-638b01248" target="_blank" rel="noopener">💼 LinkedIn</a>
+        <a class="button" href="mailto:chowdaryakshay0@gmail.com">✉ Email</a>
+        <a class="button" href="https://wa.me/919492992240" target="_blank" rel="noopener"> WhatsApp</a>
+      </div>
+    </div>
+    <div class="avatar" aria-label="Initials AC">AC</div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">🌐 About Me</h2>
+    <p class="section-subtitle">A little about what I work on and what I enjoy building.</p>
+    <div class="panel">
+      I focus on Python backend development, database-driven applications, API design,
+      data processing, and Generative AI workflows. I enjoy learning by building projects
+      and improving them through testing, documentation, and practical implementation.
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">🛠️ Tech Stack &amp; Skills</h2>
+    <p class="section-subtitle">Technologies and tools used across my learning and projects.</p>
+    <div class="panel skills">
+      <div class="skill-group"><h3>👨‍💻 Programming Languages</h3><div class="badges">
+        <span class="badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="">Python</span>
+        <span class="badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="">JavaScript</span>
+        <span class="badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="">HTML5</span>
+        <span class="badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="">CSS3</span>
+        <span class="badge">SQL</span>
+      </div></div>
+      <div class="skill-group"><h3>⚙️ Backend Development</h3><div class="badges">
+        <span class="badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" alt="">FastAPI</span>
+        <span class="badge">REST APIs</span><span class="badge">SQLAlchemy</span><span class="badge">Pydantic</span>
+        <span class="badge">Alembic</span><span class="badge">Uvicorn</span><span class="badge">Streamlit</span>
+      </div></div>
+      <div class="skill-group"><h3>🗄️ Databases &amp; Data Engineering</h3><div class="badges">
+        <span class="badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="">PostgreSQL</span>
+        <span class="badge">pgvector</span><span class="badge">Psycopg</span>
+        <span class="badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="">Pandas</span>
+        <span class="badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="">NumPy</span>
+        <span class="badge">Excel</span><span class="badge">ETL</span><span class="badge">Data Validation</span>
+      </div></div>
+      <div class="skill-group"><h3>🤖 AI, Machine Learning &amp; Generative AI</h3><div class="badges">
+        <span class="badge">LangChain</span><span class="badge">LangGraph</span><span class="badge">RAG</span>
+        <span class="badge">LLM Integration</span><span class="badge">Tool Calling</span><span class="badge">Embeddings</span>
+        <span class="badge">Semantic Search</span><span class="badge">OpenAI</span><span class="badge">Google Gemini</span>
+        <span class="badge">NVIDIA NIM</span><span class="badge">Hugging Face</span><span class="badge">Groq</span><span class="badge">Ollama</span>
+      </div></div>
+      <div class="skill-group"><h3>🔐 Authentication, Testing &amp; Tools</h3><div class="badges">
+        <span class="badge">JWT</span><span class="badge">RBAC</span><span class="badge">Swagger / OpenAPI</span>
+        <span class="badge">Postman</span><span class="badge">Pytest</span><span class="badge">Playwright</span>
+        <span class="badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="">Git</span>
+        <span class="badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="">GitHub</span>
+        <span class="badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="">Docker</span>
+        <span class="badge">Docker Compose</span><span class="badge">DBeaver</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">🚀 Featured Projects</h2>
+    <p class="section-subtitle">Selected projects with links to their source repositories.</p>
+    <div class="projects">
+      <article class="project">
+        <h3>🏨 LuxeStay AI — Hotel Booking Platform</h3>
+        <div class="badges"><span class="badge">Python</span><span class="badge">FastAPI</span><span class="badge">PostgreSQL</span><span class="badge">LangChain</span><span class="badge">LangGraph</span><span class="badge">RAG</span></div>
+        <p>Hotel booking and management application combining backend APIs, database-backed room and booking workflows, and AI-assisted hotel information retrieval.</p>
+        <a class="project-link" href="https://github.com/akshay-1204/Luxestay-AI-Hotel-Booking" target="_blank" rel="noopener">View repository →</a>
+      </article>
+      <article class="project">
+        <h3>🛡️ ResQNet — AI Disaster Response</h3>
+        <div class="badges"><span class="badge">Python</span><span class="badge">FastAPI</span><span class="badge">LangGraph</span><span class="badge">RAG</span></div>
+        <p>Disaster response and relief coordination project focused on connecting citizens, volunteers, organizations, and response workflows.</p>
+        <a class="project-link" href="https://github.com/akshay-1204/ResQNet" target="_blank" rel="noopener">View repository →</a>
+      </article>
+      <article class="project">
+        <h3>🛡️ Satyavani AI — Fact-Checking Platform</h3>
+        <div class="badges"><span class="badge">Python</span><span class="badge">LangGraph</span><span class="badge">PostgreSQL</span><span class="badge">pgvector</span></div>
+        <p>Multilingual fact-checking application designed to analyze claims and retrieve relevant supporting information.</p>
+        <a class="project-link" href="https://github.com/akshay-1204/advanced-fake-news-detector" target="_blank" rel="noopener">View repository →</a>
+      </article>
+      <article class="project">
+        <h3>⚡ ContextGPT — Document Intelligence</h3>
+        <div class="badges"><span class="badge">Python</span><span class="badge">FastAPI</span><span class="badge">LangChain</span><span class="badge">PostgreSQL</span><span class="badge">RAG</span></div>
+        <p>Multi-source document intelligence project exploring ingestion, text extraction, chunking, embeddings, semantic retrieval, and grounded question answering.</p>
+        <a class="project-link" href="https://github.com/akshay-1204/ContextGPT" target="_blank" rel="noopener">View repository →</a>
+      </article>
+      <article class="project">
+        <h3>🚗 Vehicle Management System</h3>
+        <div class="badges"><span class="badge">FastAPI</span><span class="badge">PostgreSQL</span><span class="badge">SQLAlchemy</span><span class="badge">JWT</span><span class="badge">Streamlit</span></div>
+        <p>Vehicle management application with a relational database design, API endpoints, authentication, and a Streamlit interface.</p>
+        <a class="project-link" href="https://github.com/akshay-1204/FastAPI-and-postgress-projects/tree/main/vehicle-management-system" target="_blank" rel="noopener">View repository →</a>
+      </article>
+      <article class="project">
+        <h3>📚 Book Store Management System</h3>
+        <div class="badges"><span class="badge">Python</span><span class="badge">Database</span><span class="badge">SQL</span><span class="badge">Postman</span></div>
+        <p>Bookstore management project with relational tables, CRUD operations, SQL joins, and reporting queries.</p>
+        <a class="project-link" href="https://github.com/akshay-1204/FastAPI-and-postgress-projects/tree/main/book-store-management-system" target="_blank" rel="noopener">View repository →</a>
+      </article>
+      <article class="project">
+        <h3>📝 Blogs App — Content Management API</h3>
+        <div class="badges"><span class="badge">Python</span><span class="badge">FastAPI</span><span class="badge">Pydantic</span><span class="badge">PostgreSQL</span></div>
+        <p>Blogging API supporting user registration, authentication, article publishing, request validation, and database session management.</p>
+        <a class="project-link" href="https://github.com/akshay-1204/FastAPI-and-postgress-projects/tree/main/blogs-app" target="_blank" rel="noopener">View repository →</a>
+      </article>
+      <article class="project">
+        <h3>🔄 PayrollBridge — ETL &amp; Data Migration</h3>
+        <div class="badges"><span class="badge">Python</span><span class="badge">Pandas</span><span class="badge">Excel</span><span class="badge">PostgreSQL</span><span class="badge">ETL</span></div>
+        <p>Data migration project focused on extracting, cleaning, validating, transforming, and loading structured employee data.</p>
+        <a class="project-link" href="https://github.com/akshay-1204/payrollbridge" target="_blank" rel="noopener">View repository →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 class="section-title">💼 Experience</h2>
+    <p class="section-subtitle">Training and internship experience.</p>
+    <div class="experience">
+      <article><h3>Python &amp; Generative AI Intern</h3><p><strong>DataValley.ai</strong></p><p>Training and practical work across Python, Machine Learning, Generative AI, and backend/API concepts.</p></article>
+      <article><h3>Data Science Intern</h3><p><strong>NSIC</strong></p><p>Exposure to data preprocessing, exploratory data analysis, and machine learning concepts using Python.</p></article>
+    </div>
+  </section>
+
+  <section id="github">
+    <h2 class="section-title">🐙 GitHub</h2>
+    <p class="section-subtitle">Explore my repositories and ongoing work.</p>
+    <div class="panel github-box">
+      <div><strong>github.com/akshay-1204</strong><div class="small">Source code, experiments, and project updates.</div></div>
+      <a class="button primary" href="https://github.com/akshay-1204" target="_blank" rel="noopener">Explore GitHub →</a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">📬 Let's Connect</h2>
+    <p class="section-subtitle">I'm happy to connect about Python backend, Generative AI, and software development opportunities.</p>
+    <div class="panel actions">
+      <a class="button primary" href="mailto:chowdaryakshay0@gmail.com">✉ chowdaryakshay0@gmail.com</a>
+      <a class="button" href="https://www.linkedin.com/in/akshay-chowdary-638b01248" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="button" href="https://wa.me/919492992240" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="button" href="https://github.com/akshay-1204" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="container">⭐ Thanks for visiting my portfolio. Built with HTML, CSS, and JavaScript.</div></footer>
+<script>
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem("akshay-portfolio-theme");
+  if (savedTheme === "light" || savedTheme === "dark") root.dataset.theme = savedTheme;
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    localStorage.setItem("akshay-portfolio-theme", next);
+  });
+</script>
+</body>
+</html>

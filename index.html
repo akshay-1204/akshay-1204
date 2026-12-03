@@ -45,11 +45,120 @@
     h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.08; letter-spacing: -2px; margin: 12px 0; }
     .headline { color: var(--accent); font-size: clamp(17px, 2.5vw, 22px); font-weight: 700; margin: 0 0 18px; }
     .intro { color: var(--muted); max-width: 720px; font-size: 16px; }
-    .avatar {
-      width: 190px; height: 190px; border-radius: 50%; border: 1px solid var(--border);
-      background: var(--surface2); display: grid; place-items: center; font-size: 64px;
-      box-shadow: var(--shadow);
-    }
+    .hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero > div:first-child {
+  position: relative;
+  z-index: 2;
+}
+
+.profile-wrap {
+  position: relative;
+  width: 310px;
+  height: 310px;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  margin: 20px;
+}
+
+.profile-circle {
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(135deg, #16a34a, #58a6ff, #16a34a);
+  animation: borderGlow 4s linear infinite;
+  box-shadow: 0 0 35px #16a34a40;
+}
+
+.profile-circle img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  border: 5px solid var(--bg);
+}
+
+.open-work {
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  overflow: visible;
+  pointer-events: none;
+  animation: rotateText 25s linear infinite;
+}
+
+.open-work text {
+  fill: var(--green);
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+@keyframes borderGlow {
+  50% { filter: brightness(1.4); }
+}
+
+@keyframes rotateText {
+  to { transform: rotate(360deg); }
+}
+
+/* Floating technology watermarks */
+.hero-watermarks {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.watermark {
+  position: absolute;
+  width: 65px;
+  opacity: 0.09;
+  filter: grayscale(1);
+  animation: floatIcon 8s ease-in-out infinite;
+}
+
+.watermark:nth-child(1) { top: 10%; left: 8%; }
+.watermark:nth-child(2) { top: 65%; left: 30%; animation-delay: 1s; }
+.watermark:nth-child(3) { top: 18%; right: 35%; animation-delay: 2s; }
+.watermark:nth-child(4) { bottom: 10%; right: 10%; animation-delay: 3s; }
+.watermark:nth-child(5) { top: 45%; left: 52%; animation-delay: 4s; }
+.watermark:nth-child(6) { bottom: 15%; left: 5%; animation-delay: 2s; }
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-18px) rotate(5deg); }
+}
+
+@media (max-width: 760px) {
+  .profile-wrap {
+    width: 230px;
+    height: 230px;
+    margin: 10px auto 25px;
+  }
+
+  .profile-circle {
+    width: 195px;
+    height: 195px;
+  }
+
+  .open-work {
+    width: 230px;
+    height: 230px;
+  }
+
+  .watermark {
+    width: 42px;
+  }
+}
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
     section { padding: 28px 0; }
     .section-title { font-size: 25px; letter-spacing: -.7px; margin: 0 0 7px; }
@@ -129,7 +238,28 @@
         <a class="button" href="https://wa.me/919492992240" target="_blank" rel="noopener"> WhatsApp</a>
       </div>
     </div>
-    <div class="avatar" aria-label="Initials AC">AC</div>
+    <div class="profile-wrap">
+
+  <div class="profile-circle">
+    <img src="profile.jpg" alt="Akshay Chowdary">
+  </div>
+
+  <svg class="open-work" viewBox="0 0 310 310">
+    <defs>
+      <path id="circlePath"
+        d="M 155,155 m -137,0
+           a 137,137 0 1,1 274,0
+           a 137,137 0 1,1 -274,0"/>
+    </defs>
+
+    <text>
+      <textPath href="#circlePath" startOffset="10%">
+        # OPEN TO WORK • # OPEN TO WORK •
+      </textPath>
+    </text>
+  </svg>
+
+    </div>
   </section>
 
   <section id="about">

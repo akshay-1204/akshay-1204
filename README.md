@@ -14,7 +14,7 @@ I enjoy designing end-to-end solutions that combine backend engineering, data pr
 ## 🌐 Connect With Me
 
 <p align="left">
-  <a href="https://akshay-1204.github.io/akshay-1204/">
+  <a href=["https://akshay-1204.github.io/akshay-1204/](https://akshay-chowdary-portfolio.onrender.com/)">
     <img src="https://img.shields.io/badge/Portfolio-Visit%20Website-10B981?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Portfolio"/>
   </a>
   <a href="https://www.linkedin.com/in/akshay-chowdary-638b01248">

@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: akshay-chowdary-portfolio
+    runtime: static
+    branch: render-portfolio
+    buildCommand: echo "Static portfolio ready"
+    staticPublishPath: ./portfolio

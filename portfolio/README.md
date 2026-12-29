@@ -1,18 +1,27 @@
 # Akshay Chowdary Portfolio
 
-Static, responsive portfolio built with HTML, CSS and JavaScript. No build dependencies are required.
+A responsive static portfolio with an animated geometric hero, technical skills, project filters, education, certificate gallery and repository directory.
 
-## Run locally
+## Local preview
 
-From this directory run `python -m http.server 8000` and open http://localhost:8000.
+From the repository root, run:
 
-## Deploy on Render
+    python -m http.server 8000 --directory portfolio
 
-1. In Render, choose **New → Static Site** and connect the GitHub repository containing this folder.
-2. Select the `render-portfolio` branch if deploying from the profile repository.
-3. Set the build command to `echo "Static site ready"` and the publish directory to `portfolio` when the folder is in the repository root.
-4. Create the static site. Render will provide an HTTPS URL after deployment.
+Open http://localhost:8000.
 
-If this folder is the repository root, use `.` as the publish directory instead.
+## Render deployment
 
-The terminal accepts help, whoami, skills, projects, education, certifications, contact and clear. Reduced-motion preferences are respected.
+Create a Static Site in Render using the `render-portfolio` branch of `akshay-1204/akshay-1204`.
+
+| Setting | Value |
+| --- | --- |
+| Root directory | Leave empty |
+| Build command | `echo "Static portfolio ready"` |
+| Publish directory | `portfolio` |
+
+The configuration is also in `portfolio/render.yaml`. No dependencies or environment variables are needed.
+
+The portrait is AI-restyled. Academic document copies have opaque redactions for personal identifiers. The Bluestock verification QR is retained. Review public copies before publishing additional documents.
+
+Only ResQNet has a live-demo link. The repository directory includes archived projects and forks, identified as such.
